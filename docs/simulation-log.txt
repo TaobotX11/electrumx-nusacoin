@@ -1,0 +1,137 @@
+ElectrumX-for-Nusacoin — local simulation log (NO real nusacoin node)
+Generated: 2026-06-05 16:49:03 UTC
+Components: real electrumx_server + mock nusacoind (genesis-only) + real Electrum client
+ElectrumX:  spesmilo/electrumx (master, v2.0b1) + Nusacoin coin class | DB: leveldb | X11: dash_hash
+What is mocked: ONLY the daemon (serves the genesis block + RPC stubs). Everything else is real code.
+==========================================================================================
+
+==> [1] Reconstruct + verify the Nusacoin genesis block
+merkle root  computed = 660edadda7d259dff20e3d21fd57165417b0ce9bd2d40a28ae437638aa61fd9b
+merkle root  expected = 660edadda7d259dff20e3d21fd57165417b0ce9bd2d40a28ae437638aa61fd9b   match=True
+genesis X11  computed = 0000017123d6f996589bc2e58bb5502218012ac7f527ab599a3be84c1951c669
+genesis X11  expected = 0000017123d6f996589bc2e58bb5502218012ac7f527ab599a3be84c1951c669   match=True
+genesis block written (304 bytes) -> genesis_block.hex
+
+==> [2] Generate a self-signed SSL certificate
+    cert: /tmp/tmp.KfdJckErSt/ssl/server.crt
+
+==> [3] Start mock nusacoind (JSON-RPC on 127.0.0.1:28832)
+
+==> [4] Start the real electrumx_server
+    waiting for ElectrumX to catch up...
+    server ready after 1s
+
+===================== electrumx_server startup log =====================
+INFO:electrumx:ElectrumX server starting. (spesmilo. version=2.0b1)
+INFO:Env:successfully raised RLIMIT_NOFILE (ulimit -n) soft limit from 1024 to 4096
+INFO:electrumx:logging level: INFO
+INFO:Controller:Python version: 3.12.3 (main, Mar  3 2026, 12:15:18) [GCC 13.3.0]
+INFO:Controller:software version: ElectrumX 2.0b1
+INFO:Controller:aiorpcX version: 0.25.0
+INFO:Controller:supported protocol versions: 1.4-1.6.0
+INFO:Controller:event loop policy: None
+INFO:Controller:reorg limit is 200 blocks
+INFO:Daemon:daemon #1 at 127.0.0.1:28832/ (current)
+INFO:DB:switching current directory to /tmp/tmp.KfdJckErSt/db
+INFO:DB:using leveldb for DB backend
+INFO:DB:created new database
+INFO:DB:creating metadata directory
+INFO:DB:UTXO DB version: 11
+INFO:DB:coin: Nusacoin
+INFO:DB:network: mainnet
+INFO:DB:height: -1
+INFO:DB:tip: 0000000000000000000000000000000000000000000000000000000000000000
+INFO:DB:tx count: 0
+INFO:DB:flushing DB cache at 1,200 MB
+INFO:DB:sync time so far: 00s
+INFO:History:history DB version: 4
+INFO:SessionManager:RPC server listening on 127.0.0.1:8000
+INFO:Prefetcher:catching up to daemon height 0 (1 blocks behind)
+INFO:Prefetcher:verified genesis block with hash 0000017123d6f996589bc2e58bb5502218012ac7f527ab599a3be84c1951c669
+INFO:BlockProcessor:our height: 0 daemon: 0 UTXOs 0MB hist 0MB
+INFO:BlockProcessor:caught up to height 0
+INFO:DB:flushed filesystem data in 0.00s
+INFO:History:flushed history in 0.0s for 0 addrs
+INFO:DB:flushed 1 blocks with 0 txs, 0 UTXO adds, 0 spends in 0.0s, committing...
+INFO:DB:flush took 0.0s.  Height 0 txs: 0 (+0)
+INFO:DB:tx/sec since genesis: 0, since last flush: 1
+INFO:DB:sync time: 00s  ETA: -1d 02h 15m
+INFO:BlockProcessor:ElectrumX 2.0b1 synced to height 0
+INFO:DB:closing DBs to re-open for serving
+INFO:DB:opened UTXO DB (for sync: False)
+INFO:DB:UTXO DB version: 11
+INFO:DB:coin: Nusacoin
+INFO:DB:network: mainnet
+INFO:DB:height: 0
+INFO:DB:tip: 0000017123d6f996589bc2e58bb5502218012ac7f527ab599a3be84c1951c669
+INFO:DB:tx count: 0
+INFO:History:history DB version: 4
+INFO:DB:populating header merkle cache...
+INFO:MemPool:beginning processing of daemon mempool.  This can take some time...
+INFO:DB:header merkle cache populated in 0.0s
+INFO:SessionManager:max session count: 1,000
+INFO:SessionManager:session timeout: 600 seconds
+INFO:SessionManager:session cost hard limit 10,000
+INFO:SessionManager:session cost soft limit 1,000
+INFO:SessionManager:bandwidth unit cost 5,000
+INFO:SessionManager:request sleep 2,500ms
+INFO:SessionManager:request timeout 30s
+INFO:SessionManager:initial concurrent 10
+INFO:SessionManager:max send (response) size 8,100,000 bytes
+INFO:SessionManager:max recv (request) size 1,000,000 bytes
+INFO:MemPool:compact fee histogram: []
+INFO:MemPool:synced in 0.00s
+INFO:MemPool:0 txs 0.00 MB, touching 0 addresses. 0 spends.
+INFO:SessionManager:TCP server listening on 127.0.0.1:50001
+INFO:SessionManager:SSL server listening on 127.0.0.1:50002
+INFO:PeerManager:peer discovery: OFF
+INFO:PeerManager:peer discovery is disabled
+INFO:LocalRPC:[0] RPC 127.0.0.1:35948, 0 total
+
+===================== electrumx_rpc getinfo =====================
+{
+    "coin": "Nusacoin",
+    "daemon": "127.0.0.1:28832/",
+    "daemon height": 0,
+    "db height": 0,
+    "groups": 0,
+    "history cache": "0 lookups, 0 hits, 0 entries",
+    "merkle txid cache": "0 lookups, 0 hits, 0 entries",
+    "peers": {
+        "bad": 0,
+        "good": 0,
+        "never": 0,
+        "stale": 0,
+        "total": 0
+    },
+    "pid": 572,
+    "request counts": {
+        "getinfo": 1
+    },
+    "request total": 1,
+    "sessions": {
+        "count": 1,
+        "count with subs_any": 0,
+        "count with subs_sh": 0,
+        "count with subs_txo": 0,
+        "errors": 0,
+        "logged": 0,
+        "pending requests": 1,
+        "subs_sh": 0,
+        "subs_txo": 0
+    },
+    "txids cache": "0 lookups, 0 hits, 0 entries",
+    "txs sent": 0,
+    "uptime": "00s",
+    "version": "ElectrumX 2.0b1"
+}
+
+===================== Electrum client <-> server (port 50001) =====================
+server.version              -> ['ElectrumX 2.0b1', '1.4']
+headers.subscribe height    -> 0
+headers.subscribe header    -> 0100000000000000000000000000000000000000000000000000000000000000000000009bfd61aa387643ae280ad4d29bceb017541657fd213d0ef2df59d2a7ddda0e666fdb2c69f0ff0f1e4ea7be01
+blockchain.block.header(0)  -> 0100000000000000000000000000000000000000000000000000000000000000000000009bfd61aa387643ae280ad4d29bceb017541657fd213d0ef2df59d2a7ddda0e666fdb2c69f0ff0f1e4ea7be01
+expected genesis header     -> 0100000000000000000000000000000000000000000000000000000000000000000000009bfd61aa387643ae280ad4d29bceb017541657fd213d0ef2df59d2a7ddda0e666fdb2c69f0ff0f1e4ea7be01
+HEADER MATCHES GENESIS      -> True
+
+==> Simulation complete. Stopped electrumx (pid 572) and mock (pid 570).

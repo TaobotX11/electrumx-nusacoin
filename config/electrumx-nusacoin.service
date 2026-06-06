@@ -1,0 +1,20 @@
+[Unit]
+Description=ElectrumX server (Nusacoin)
+After=network-online.target nusacoind.service
+Wants=network-online.target
+
+[Service]
+User=electrumx
+Group=electrumx
+EnvironmentFile=/etc/electrumx-nux/electrumx-nusacoin.env
+ExecStart=/opt/electrumx/venv/bin/electrumx_server
+Restart=on-failure
+RestartSec=10
+TimeoutStopSec=30
+LimitNOFILE=65536
+PrivateTmp=true
+ProtectSystem=full
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target
