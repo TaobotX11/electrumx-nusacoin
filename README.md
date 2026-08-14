@@ -1,6 +1,9 @@
 # ElectrumX untuk Nusacoin (NUX)
 
+<<<<<<< HEAD
 Repositori ini merupakan percabangan dari ([CasverElectrumX](https://github.com/casver/electrumx-nusacoin#)) 
+=======
+>>>>>>> a8d21ee... ElectrumX server for Nusacoin (NUX)
 Server Electrum ([ElectrumX](https://github.com/spesmilo/electrumx)) untuk **Nusacoin (NUX)**:
 definisi koin, konfigurasi produksi (systemd), installer otomatis, dan harness simulasi
 lokal yang menjalankan ElectrumX asli **tanpa** perlu node atau blockchain Nusacoin.
@@ -39,6 +42,25 @@ Semua parameter diekstrak langsung dari source [`TaobotX11/nusacoin`](https://gi
 Server Linux (Ubuntu/Debian, idealnya SSD) dengan **daemon Nusacoin (`nusacoind`) tersinkron
 penuh** dan dijalankan dengan `txindex=1` (node non-pruning).
 
+<<<<<<< HEAD
+=======
+## Kompatibilitas OS & Python
+
+Didukung mulai **Ubuntu 20.04 (Python 3.8.10)** sampai Ubuntu 24.04 / Debian 12.
+Installer mendeteksi versi Python sistem lalu otomatis memilih versi ElectrumX yang
+cocok (bisa dioverride lewat `ELECTRUMX_REF`); Python < 3.8 ditolak.
+
+| Python | Contoh OS | ElectrumX terpilih | Hook hash X11 | Catatan |
+|---|---|---|---|---|
+| ≥ 3.10 | Ubuntu 22.04/24.04, Debian 12 | `master` (2.x) | `header_hash_rev` | layout `src/electrumx/`, LevelDB via extra `[leveldb]` |
+| 3.8 / 3.9 | **Ubuntu 20.04 (3.8.10)** | `1.16.0` | `header_hash` | layout `electrumx/`, `plyvel` dependensi bawaan |
+
+Di Ubuntu 20.04 **tidak perlu memasang Python baru**: ElectrumX 1.16.0 adalah rilis
+resmi terakhir yang mendukung Python 3.8, dan installer menambal `coins.py` dengan
+varian API yang sesuai secara otomatis (dideteksi dari source hasil checkout, bukan
+dari nama ref, jadi pin manual apa pun tetap mendapat varian yang benar).
+
+>>>>>>> a8d21ee... ElectrumX server for Nusacoin (NUX)
 ## Instalasi cepat (produksi)
 
 ```bash
@@ -50,7 +72,12 @@ Installer akan: memasang dependensi sistem (termasuk `libleveldb-dev`), membuat 
 `coins.py`, membuat virtualenv + memasang ElectrumX, `plyvel`, `dash_hash`, membuat
 sertifikat SSL, lalu memasang file env dan service systemd.
 
+<<<<<<< HEAD
 Untuk mengunci versi ElectrumX (lihat catatan kompatibilitas): `sudo ELECTRUMX_REF=1.20.x bash install-electrumx-nusacoin.sh`
+=======
+Untuk mengunci versi ElectrumX secara manual (lihat *Kompatibilitas OS & Python*):
+`sudo ELECTRUMX_REF=1.16.0 bash install-electrumx-nusacoin.sh`
+>>>>>>> a8d21ee... ElectrumX server for Nusacoin (NUX)
 
 ## Konfigurasi
 
@@ -112,8 +139,14 @@ Ringkasan hasil:
 **Kompatibilitas versi daemon (penting).** Source Nusacoin tampak berbasis Bitcoin Core
 lebih lama (~v22–v23). Kelas koin sengaja hanya mensyaratkan `txindex`, jadi server
 harusnya start. Jika muncul error RPC pada method/indeks yang belum ada di node-mu, pin
+<<<<<<< HEAD
 ElectrumX ke rilis sezaman via `ELECTRUMX_REF`. API hash juga beda antar versi: master
 memakai `header_hash_rev`, rilis lama memakai `header_hash`.
+=======
+ElectrumX ke rilis sezaman via `ELECTRUMX_REF` (mis. `1.16.0`, yang juga dipakai otomatis
+di Python 3.8/3.9). API hash juga beda antar versi: master memakai `header_hash_rev`,
+rilis 1.16.x memakai `header_hash` — installer memilih varian yang benar secara otomatis.
+>>>>>>> a8d21ee... ElectrumX server for Nusacoin (NUX)
 
 **`required envvar DB_ENGINE not set`.** Pasang dependency DB: `plyvel` (LevelDB) atau
 `rocksdb-ng` (RocksDB). DB tidak kompatibel lintas engine (ganti engine = resync).

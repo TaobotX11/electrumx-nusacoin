@@ -1,3 +1,15 @@
+<<<<<<< HEAD
+=======
+# Definisi koin Nusacoin (NUX) -- ditempel ke electrumx/lib/coins.py.
+# Installer melakukannya otomatis dan memilih nama hook hash yang tepat.
+#
+# API hash berbeda antar versi ElectrumX (satu-satunya perbedaan varian):
+#   - ElectrumX master/2.x (Python >= 3.10, mis. Ubuntu 22.04+) : hook `header_hash_rev`
+#   - ElectrumX 1.16.x     (Python 3.8/3.9, mis. Ubuntu 20.04)  : hook `header_hash`
+# REQUIRED_DAEMON_INDEXES hanya dikenal ElectrumX 2.x; di 1.16.x atribut ini
+# diabaikan tanpa efek.
+
+>>>>>>> a8d21ee... ElectrumX server for Nusacoin (NUX)
 class Nusacoin(Coin):
     NAME = "Nusacoin"
     SHORTNAME = "NUX"
@@ -14,6 +26,11 @@ class Nusacoin(Coin):
     TX_PER_BLOCK = 2
     PEERS = []
 
+<<<<<<< HEAD
+=======
+    # Untuk ElectrumX 1.16.x (Python 3.8.10 / Ubuntu 20.04) ganti nama method
+    # ini menjadi `header_hash` -- badan method sama persis.
+>>>>>>> a8d21ee... ElectrumX server for Nusacoin (NUX)
     @classmethod
     def header_hash_rev(cls, header):
         import dash_hash

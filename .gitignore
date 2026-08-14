@@ -16,5 +16,11 @@ db/
 *.ldb
 *.log
 !docs/simulation-log.txt
+<<<<<<< HEAD
 config/electrumx-nusacoin.env
 config/electrumx-nusacoin.env
+=======
+
+# Release artifact (GitHub serves source zips itself)
+*.zip
+>>>>>>> a8d21ee... ElectrumX server for Nusacoin (NUX)

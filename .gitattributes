@@ -1,0 +1,4 @@
+# Deployment target is Linux: keep LF everywhere, even on Windows checkouts
+# (a CRLF install-electrumx-nusacoin.sh would break bash on Ubuntu).
+* text=auto eol=lf
+*.zip binary
