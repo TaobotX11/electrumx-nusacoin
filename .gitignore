@@ -17,3 +17,4 @@ db/
 *.log
 !docs/simulation-log.txt
 config/electrumx-nusacoin.env
+config/electrumx-nusacoin.env
